@@ -9,7 +9,7 @@ import java.util.List;
 public record ChatReply(
         @Schema(description = "Send this back with the next message to continue the conversation") String conversationId,
         @Schema(description = "The model's answer") String answer,
-        @Schema(description = "Model that answered", example = "gpt-5-mini") @Nullable String model,
+        @Schema(description = "Model that answered", example = "gpt-6.1-terra") @Nullable String model,
         @Schema(description = "MCP tool calls the model made, in order") List<ToolCall> toolCalls,
         TokenUsage usage,
         @Schema(description = "Time to answer, in milliseconds") long durationMs) {

@@ -7,8 +7,11 @@ spring:
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
+      # The Responses API: current models don't support tool calls with reasoning on Chat Completions.
       chat:
-        model: ${OPENAI_MODEL:gpt-5-mini}
+        api: responses
+      responses:
+        model: ${OPENAI_MODEL:gpt-6.1-terra}
     mcp:
       client:
         name: transport-mcp-orchestrator
