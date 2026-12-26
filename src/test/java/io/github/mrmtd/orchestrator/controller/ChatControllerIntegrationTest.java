@@ -82,11 +82,12 @@ class ChatControllerIntegrationTest {
         assertThat(mcp.calls("getLoadStatus")).isEqualTo(1);
         var requests = openAi.requests();
         assertThat(requests).hasSize(2);
+        assertThat(requests.getFirst()).contains("\"model\":\"gpt-6.1-terra\"");
         // the model was offered the MCP server's tools, with the system prompt
         assertThat(requests.getFirst()).contains("getLoadStatus", "getCarrierDetails", "findDelayedShipments",
                 "freight operations dashboard");
-        // and got the tool result back
-        assertThat(requests.get(1)).contains("Swift Freight", "call_0");
+        // and got the tool result back, with its own reasoning
+        assertThat(requests.get(1)).contains("Swift Freight", "call_0", "encrypted-reasoning");
 
         assertThat(meters.get("orchestrator.tool.calls").tags("tool", "getLoadStatus", "outcome", "success")
                 .timer().count()).isPositive();

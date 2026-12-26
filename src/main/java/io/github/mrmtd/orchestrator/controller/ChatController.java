@@ -29,7 +29,7 @@ public class ChatController {
             {
               "conversationId": "7a35d7b7-936b-41f9-addc-22ccb431565b",
               "answer": "Two loads from Texas are running late: LD-000101 (9.5 h, Swift Freight) and LD-000102 (4.5 h, Swift Freight).",
-              "model": "gpt-5-mini",
+              "model": "gpt-6.1-terra",
               "toolCalls": [
                 { "tool": "findDelayedShipments", "arguments": "{\\"originState\\":\\"TX\\"}", "outcome": "success", "durationMs": 42 }
               ],
