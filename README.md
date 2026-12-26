@@ -41,7 +41,7 @@ flowchart LR
         metrics["Actuator<br/>/actuator/prometheus"]
     end
 
-    openai["OpenAI API<br/>(gpt-5-mini by default)"]
+    openai["OpenAI API<br/>(gpt-6.1-terra by default)"]
 
     subgraph server["transport-mcp-server (:8080)"]
         mcp["POST /mcp<br/>getLoadStatus<br/>getCarrierDetails<br/>findDelayedShipments"]
@@ -108,7 +108,7 @@ src/test/java/io/github/mrmtd/orchestrator
 {
   "conversationId": "7a35d7b7-936b-41f9-addc-22ccb431565b",
   "answer": "LD-000420 is in transit with Swift Freight, 3.4 hours late.",
-  "model": "gpt-5-mini",
+  "model": "gpt-6.1-terra",
   "toolCalls": [
     { "tool": "getLoadStatus", "arguments": "{\"loadNumber\":\"420\"}", "outcome": "success", "durationMs": 19 }
   ],
@@ -143,7 +143,7 @@ const reply = await res.json(); // keep reply.conversationId for the next messag
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | (required) | OpenAI API key. Never commit it |
-| `OPENAI_MODEL` | `gpt-5-mini` | Chat model |
+| `OPENAI_MODEL` | `gpt-6.1-terra` | Chat model |
 | `MCP_SERVER_URL` | `http://localhost:8080` | Base URL of the transport MCP server (endpoint `/mcp`) |
 | `MCP_REQUEST_TIMEOUT` | `20s` | Timeout for each MCP request |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://localhost:3000` | Browser origins allowed to call `/api/**` |
