@@ -40,6 +40,7 @@ class ChatControllerIntegrationTest {
         registry.add("spring.ai.mcp.client.streamable-http.connections.transport.url", mcp::baseUrl);
         registry.add("spring.ai.openai.base-url", openAi::baseUrl);
         registry.add("spring.ai.openai.api-key", () -> "test-key");
+        registry.add("orchestrator.rate-limit.per-minute", () -> 1000);
     }
 
     @AfterAll

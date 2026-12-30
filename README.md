@@ -147,6 +147,8 @@ const reply = await res.json(); // keep reply.conversationId for the next messag
 | `MCP_SERVER_URL` | `http://localhost:8080` | Base URL of the transport MCP server (endpoint `/mcp`) |
 | `MCP_REQUEST_TIMEOUT` | `20s` | Timeout for each MCP request |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://localhost:3000` | Browser origins allowed to call `/api/**` |
+| `RATE_LIMIT_PER_MINUTE` | `10` | Chat requests per visitor per minute; over it, 429 |
+| `RATE_LIMIT_PER_DAY` | `200` | Chat requests per UTC day for all visitors together, to cap OpenAI spending. Counted in memory, so a restart resets it |
 | `PORT` | `8081` | HTTP port |
 | `LOG_LEVEL` | `INFO` | Level for `io.github.mrmtd.orchestrator` |
 
