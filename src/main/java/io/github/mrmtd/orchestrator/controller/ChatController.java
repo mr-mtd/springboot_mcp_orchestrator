@@ -56,6 +56,8 @@ public class ChatController {
                     examples = @ExampleObject(name = "Late loads", value = REPLY_EXAMPLE)))
     @ApiResponse(responseCode = "400", description = "Blank or too long message",
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "429", description = "Over the per-visitor or daily request limit",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @ApiResponse(responseCode = "502", description = "The model call failed",
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @ApiResponse(responseCode = "503", description = "The MCP server is unreachable",
