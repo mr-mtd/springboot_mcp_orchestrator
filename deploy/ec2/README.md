@@ -64,6 +64,6 @@ Manual: in a Session Manager shell, `sudo /opt/transport-mcp/run-orchestrator.sh
 ## Cost and abuse
 
 CloudFront, VPC origins and SSM Parameter Store (standard tier) add nothing at this traffic.
-The chat endpoint is public and every call spends OpenAI tokens, so set a monthly budget limit in
-the OpenAI dashboard. If the endpoint gets abused, add a rate-based AWS WAF rule to the
-distribution (paid) or require a key.
+The chat endpoint is public and every call spends OpenAI tokens. The app limits requests per visitor
+and per day (`RATE_LIMIT_PER_MINUTE`, `RATE_LIMIT_PER_DAY`); also set a monthly budget limit in the
+OpenAI dashboard. If the endpoint still gets abused, require a key.

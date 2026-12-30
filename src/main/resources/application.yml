@@ -32,6 +32,10 @@ orchestrator:
   cors:
     # Comma separated. Defaults cover the Vite (5173) and Create React App (3000) dev servers.
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  rate-limit:
+    # Every POST /api/** call spends OpenAI tokens. Over a limit the app answers 429.
+    per-minute: ${RATE_LIMIT_PER_MINUTE:10} # per visitor
+    per-day: ${RATE_LIMIT_PER_DAY:200} # all visitors together, resets at 00:00 UTC
 
 management:
   endpoints:
